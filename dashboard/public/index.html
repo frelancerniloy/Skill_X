@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill-X Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebarPanel">
+        <div class="sidebar-header">
+          <div class="sidebar-header-top">
+            <h3>Search Skills &amp; Tools</h3>
+            <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebarBody">
+              Close
+            </button>
+          </div>
+
+          <div class="sidebar-body" id="sidebarBody">
+            <div class="tab-switcher" role="tablist" aria-label="Content type tabs">
+              <button id="skillsTab" class="tab-btn active" type="button" role="tab" aria-selected="true">Skills <span id="skillsCount" class="count-pill">0</span></button>
+              <button id="toolsTab" class="tab-btn" type="button" role="tab" aria-selected="false">Tools <span id="toolsCount" class="count-pill">0</span></button>
+            </div>
+            <input id="searchInput" type="text" placeholder="Search by name or description" />
+          </div>
+        </div>
+
+        <div class="sidebar-body list-wrap" id="sidebarListWrap">
+          <div id="listHeading" class="section-title">Skills</div>
+          <ul id="itemsList" class="item-list"></ul>
+        </div>
+      </aside>
+
+      <button id="sidebarScrim" class="sidebar-scrim hidden" type="button" aria-label="Close browse panel"></button>
+
+      <main class="preview" id="previewPanel">
+        <div class="mobile-browse-bar">
+          <button id="mobileBrowseBtn" class="mobile-browse-btn" type="button" aria-expanded="false" aria-controls="sidebarPanel">
+            Browse Skills &amp; Tools
+          </button>
+        </div>
+
+        <div class="empty" id="emptyState">
+          <h1>Skill-X Preview</h1>
+          <p>Sidebar theke kono skill ba tool select korle ekhane details show hobe.</p>
+        </div>
+
+        <article class="detail hidden" id="detailPanel">
+          <header class="detail-header">
+            <span class="badge" id="detailType"></span>
+            <h2 id="detailTitle"></h2>
+            <p id="detailPath"></p>
+          </header>
+          <p class="detail-description" id="detailDescription"></p>
+          <div class="detail-actions">
+            <button id="copyInstructionsBtn" class="copy-instructions-btn" type="button">Copy System Instruction</button>
+            <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+          </div>
+          <div class="detail-content markdown-body" id="detailContent"></div>
+        </article>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
